@@ -74,8 +74,26 @@ function handleLogout(secureCookies: boolean): Response {
   return withSecurityHeaders(new Response(null, { status: 302, headers }))
 }
 
+function isMisconfigured(env: Env): boolean {
+  return !env.AUTH_PASSWORD_HASH || !env.SESSION_SECRET
+}
+
+function misconfiguredResponse(): Response {
+  console.error(
+    'Worker is missing AUTH_PASSWORD_HASH and/or SESSION_SECRET. Set them with `wrangler secret put <NAME>`.'
+  )
+  return withSecurityHeaders(
+    new Response('Server misconfigured: missing AUTH_PASSWORD_HASH/SESSION_SECRET secrets. See Workers Logs.', {
+      status: 500,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
+  )
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
+    if (isMisconfigured(env)) return misconfiguredResponse()
+
     const url = new URL(request.url)
     const secureCookies = url.protocol === 'https:'
     const cookies = parseCookies(request.headers.get('Cookie'))
