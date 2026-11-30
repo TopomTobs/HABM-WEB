@@ -15,10 +15,8 @@ export type Person = {
   skills: string[]
   highlights: string[]
   placeholders: string[]
-
-
+  /** Public folder holding this person's gallery images, e.g. '/LOLO'. See getPersonImages. */
   folder: string
-  images: string[]
 }
 
 export type Animal = {

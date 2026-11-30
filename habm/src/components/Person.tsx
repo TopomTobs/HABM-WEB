@@ -1,19 +1,53 @@
 import { useEffect, useState } from 'react'
 import type { Person } from '../types'
+import { getPersonImages } from '../data/persons'
 
 interface PersonComponentProps {
   person: Person
 }
 
+const IMAGE_EXTENSIONS = ['.avif', '.png', '.jpg', '.jpeg', '.gif']
+
+function isImagePath(entry: string): boolean {
+  const lower = entry.toLowerCase()
+  return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext))
+}
+
+function renderEducation(person: Person) {
+  return person.education.map((edu) => (
+    <li key={`${person.id}-${edu.title}`}>
+      <strong>{edu.title}</strong> — {edu.institution} <span className="highlight">({edu.year})</span>
+      <br />
+      <small>{edu.details}</small>
+    </li>
+  ))
+}
+
+function renderList(items: string[]) {
+  return items.map((item) => <li key={item}>{item}</li>)
+}
+
+function renderPlaceholder(entry: string) {
+  if (isImagePath(entry)) {
+    return (
+      <div className="placeholder-image" key={entry}>
+        <img src={entry} alt={entry} />
+      </div>
+    )
+  }
+  return (
+    <div className="placeholder-image" key={entry}>
+      {entry}
+      <br />
+      <span className="badge">Bild hier</span>
+    </div>
+  )
+}
+
 export const PersonComponent = ({ person }: PersonComponentProps) => {
   const [imageLoaded, setImageLoaded] = useState(false)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
-
-  // Reset loading state when person changes
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setImageLoaded(false)
-  }, [person.id])
+  const images = getPersonImages(person)
 
   // Handle ESC key to close fullscreen
   useEffect(() => {
@@ -27,35 +61,6 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [selectedImage])
 
-  const renderEducation = (person: Person) =>
-    person.education.map((edu) => (
-      <li key={`${person.id}-${edu.title}`}>
-        <strong>{edu.title}</strong> — {edu.institution} <span className="highlight">({edu.year})</span>
-        <br />
-        <small>{edu.details}</small>
-      </li>
-    ))
-
-  const renderList = (items: string[]) => items.map((item) => <li key={item}>{item}</li>)
-
-  const renderPlaceholder = (entry: string) => {
-    const isImage = entry.toLowerCase().endsWith('.avif') || entry.toLowerCase().endsWith('.png') || entry.toLowerCase().endsWith('.jpg') || entry.toLowerCase().endsWith('.gif')
-    if (isImage) {
-      return (
-        <div className="placeholder-image" key={entry}>
-          <img src={entry} alt={entry} />
-        </div>
-      )
-    }
-    return (
-      <div className="placeholder-image" key={entry}>
-        {entry}
-        <br />
-        <span className="badge">Bild hier</span>
-      </div>
-    )
-  }
-
   return (
     <>
       <section className="section">
@@ -64,8 +69,8 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
         {person.profileImage && (
           <div className={`profile-image ${imageLoaded ? 'loaded' : 'loading'}`}>
             {!imageLoaded && <div className="loading-text">Profilbild {person.name}</div>}
-            <img 
-              src={person.profileImage} 
+            <img
+              src={person.profileImage}
               alt={`Profilbild ${person.name}`}
               onLoad={() => setImageLoaded(true)}
               style={{ display: imageLoaded ? 'block' : 'none' }}
@@ -93,23 +98,34 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
         {person.highlights.length > 0 ? <ul className="list">{renderList(person.highlights)}</ul> : <p>Keine Einträge.</p>}
       </section>
 
-      {person.images.length > 0 && (
+      {images.length > 0 && (
         <section className="section">
           <h2>Bilder Galerie</h2>
           <div className="image-gallery">
-            {person.images.map((image, index) => (
-              <div key={index} className="gallery-item" onClick={() => setSelectedImage(image)}>
+            {images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                className="gallery-item"
+                onClick={() => setSelectedImage(image)}
+                aria-label={`Galerie Bild ${index + 1} von ${person.name} vergrößern`}
+              >
                 <img src={image} alt={`Galerie Bild ${index + 1} von ${person.name}`} />
-              </div>
+              </button>
             ))}
           </div>
         </section>
       )}
 
       {selectedImage && (
-        <div className="image-overlay" onClick={() => setSelectedImage(null)}>
+        <button
+          type="button"
+          className="image-overlay"
+          onClick={() => setSelectedImage(null)}
+          aria-label="Vollbildansicht schließen"
+        >
           <img src={selectedImage} alt="Vollbild" className="fullscreen-image" />
-        </div>
+        </button>
       )}
     </>
   )

@@ -1,4 +1,5 @@
 import type { Person } from '../types'
+import { classNames } from '../utils/classNames'
 
 interface SidebarProps {
   persons: Person[]
@@ -15,27 +16,25 @@ export const Sidebar = ({
   onSelectPerson,
   onSelectPackliste,
   currentView,
-  sidebarOpen
+  sidebarOpen,
 }: SidebarProps) => {
-
-  const renderListTiles = () =>
-    persons.map((person) => (
-      <li
-        key={person.id}
-        className={['person-item', selectedPersonId === person.id && currentView === 'persons' ? 'active' : ''].join(' ')}
-        onClick={() => onSelectPerson(person.id)}
-      >
-        {person.name}
-      </li>
-    ))
-
   return (
-    <nav id="sidebar" className={`sidebar ${sidebarOpen ? 'open' : ''}`} aria-label="Navigation">
+    <nav id="sidebar" className={classNames('sidebar', sidebarOpen && 'open')} aria-label="Navigation">
       <div className="nav-header">
         <h2>Personen</h2>
       </div>
       <ul id="personList" className="person-list">
-        {renderListTiles()}
+        {persons.map((person) => (
+          <li key={person.id}>
+            <button
+              type="button"
+              className={classNames('person-item', selectedPersonId === person.id && currentView === 'persons' && 'active')}
+              onClick={() => onSelectPerson(person.id)}
+            >
+              {person.name}
+            </button>
+          </li>
+        ))}
       </ul>
 
       <div className="extras-section">
@@ -43,11 +42,14 @@ export const Sidebar = ({
           <h2>Extras</h2>
         </div>
         <ul className="extras-list">
-          <li
-            className={['extras-item', currentView === 'packliste' ? 'active' : ''].join(' ')}
-            onClick={() => onSelectPackliste()}
-          >
-            Packliste
+          <li>
+            <button
+              type="button"
+              className={classNames('extras-item', currentView === 'packliste' && 'active')}
+              onClick={onSelectPackliste}
+            >
+              Packliste
+            </button>
           </li>
         </ul>
       </div>

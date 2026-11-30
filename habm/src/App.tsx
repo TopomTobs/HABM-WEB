@@ -2,41 +2,29 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import { persons } from './data/persons'
 import { packliste } from './data/packliste'
-import { useAuth } from './hooks/useAuth'
-import { PasswordModal } from './components/PasswordModal'
 import { Sidebar } from './components/Sidebar'
 import { PersonComponent } from './components/Person'
 import { PacklisteComponent } from './components/PacklisteComponent'
 
+const ANTHEM_COOKIE = 'play_anthem'
+const ANTHEM_SRC = '/soviet-anthem.flac'
+
+function consumeAnthemCookie(): boolean {
+  if (!document.cookie.includes(`${ANTHEM_COOKIE}=`)) return false
+  document.cookie = `${ANTHEM_COOKIE}=; Path=/; Max-Age=0`
+  return true
+}
+
 function App() {
-  const { password, setPassword, passwordVerified, message, verifyPassword } = useAuth()
   const [selectedPersonId, setSelectedPersonId] = useState(persons[0].id)
   const [currentView, setCurrentView] = useState<'persons' | 'packliste'>('persons')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [innerWidth, setInnerWidth] = useState(window.innerWidth)
-
 
   useEffect(() => {
-    const onResize = () => setInnerWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    if (consumeAnthemCookie()) {
+      new Audio(ANTHEM_SRC).play().catch((err) => console.error('Failed to play anthem:', err))
+    }
   }, [])
-
-  useEffect(() => {
-    if (innerWidth >= 860) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSidebarOpen(false)
-    }
-  }, [innerWidth])
-
-  useEffect(() => {
-    // Add or remove authenticated class from body based on password verification
-    if (passwordVerified) {
-      document.body.classList.add('authenticated')
-    } else {
-      document.body.classList.remove('authenticated')
-    }
-  }, [passwordVerified])
 
   const selectedPerson = useMemo(
     () => persons.find((p) => p.id === selectedPersonId) ?? persons[0],
@@ -44,32 +32,18 @@ function App() {
   )
 
   const selectPerson = (personId: string) => {
-    if (!passwordVerified) return
     setSelectedPersonId(personId)
     setCurrentView('persons')
-    if (innerWidth < 860) {
-      setSidebarOpen(false)
-    }
+    setSidebarOpen(false)
   }
 
   const selectPackliste = () => {
-    if (!passwordVerified) return
     setCurrentView('packliste')
-    if (innerWidth < 860) {
-      setSidebarOpen(false)
-    }
+    setSidebarOpen(false)
   }
 
   return (
     <>
-      <PasswordModal
-        password={password}
-        setPassword={setPassword}
-        message={message}
-        verifyPassword={verifyPassword}
-        passwordVerified={passwordVerified}
-      />
-
       <header className="topbar">
         <button
           id="burger"
@@ -95,14 +69,9 @@ function App() {
 
       <div className={`overlay ${sidebarOpen ? 'visible' : ''}`} onClick={() => setSidebarOpen(false)} />
 
-      <main id="content" className={`content ${sidebarOpen ? 'shifted' : ''}`} role="main">
-        {!passwordVerified ? (
-          <section className="section">
-            <h2>Zugang gesperrt</h2>
-            <p>Bitte geben Sie das Passwort ein, um den Inhalt zu sehen.</p>
-          </section>
-        ) : currentView === 'persons' ? (
-          <PersonComponent person={selectedPerson} />
+      <main id="content" className="content" role="main">
+        {currentView === 'persons' ? (
+          <PersonComponent key={selectedPerson.id} person={selectedPerson} />
         ) : (
           <PacklisteComponent animals={packliste} />
         )}
