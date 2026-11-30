@@ -5,6 +5,9 @@ import { packliste } from './data/packliste'
 import { Sidebar } from './components/Sidebar'
 import { PersonComponent } from './components/Person'
 import { PacklisteComponent } from './components/PacklisteComponent'
+import { InterrogationRoom } from './components/InterrogationRoom'
+import { FiveYearPlan } from './components/FiveYearPlan'
+import type { View } from './types'
 
 const ANTHEM_COOKIE = 'play_anthem'
 const ANTHEM_SRC = '/soviet-anthem.flac'
@@ -17,7 +20,7 @@ function consumeAnthemCookie(): boolean {
 
 function App() {
   const [selectedPersonId, setSelectedPersonId] = useState(persons[0].id)
-  const [currentView, setCurrentView] = useState<'persons' | 'packliste'>('persons')
+  const [currentView, setCurrentView] = useState<View>('persons')
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   useEffect(() => {
@@ -42,6 +45,11 @@ function App() {
     setSidebarOpen(false)
   }
 
+  const selectInterrogation = () => {
+    setCurrentView('verhoer')
+    setSidebarOpen(false)
+  }
+
   return (
     <>
       <header className="topbar">
@@ -55,7 +63,9 @@ function App() {
           <span />
           <span />
         </button>
-        <h1 className="site-title">Portfolio</h1>
+        <h1 className="site-title">
+          <span className="site-title-star">☭</span>Komitee-Archiv
+        </h1>
       </header>
 
       <Sidebar
@@ -63,6 +73,7 @@ function App() {
         selectedPersonId={selectedPersonId}
         onSelectPerson={selectPerson}
         onSelectPackliste={selectPackliste}
+        onSelectInterrogation={selectInterrogation}
         currentView={currentView}
         sidebarOpen={sidebarOpen}
       />
@@ -70,12 +81,12 @@ function App() {
       <div className={`overlay ${sidebarOpen ? 'visible' : ''}`} onClick={() => setSidebarOpen(false)} />
 
       <main id="content" className="content" role="main">
-        {currentView === 'persons' ? (
-          <PersonComponent key={selectedPerson.id} person={selectedPerson} />
-        ) : (
-          <PacklisteComponent animals={packliste} />
-        )}
+        {currentView === 'persons' && <PersonComponent key={selectedPerson.id} person={selectedPerson} />}
+        {currentView === 'packliste' && <PacklisteComponent animals={packliste} />}
+        {currentView === 'verhoer' && <InterrogationRoom persons={persons} />}
       </main>
+
+      <FiveYearPlan />
     </>
   )
 }

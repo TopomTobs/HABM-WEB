@@ -13,14 +13,24 @@ function isImagePath(entry: string): boolean {
   return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext))
 }
 
+function RedactedBar({ chars }: { chars: number }) {
+  return (
+    <span className="redacted" style={{ width: `${chars}ch` }} aria-label="geschwärzt">
+      {' '}
+    </span>
+  )
+}
+
 function renderEducation(person: Person) {
-  return person.education.map((edu) => (
-    <li key={`${person.id}-${edu.title}`}>
-      <strong>{edu.title}</strong> — {edu.institution} <span className="highlight">({edu.year})</span>
-      <br />
-      <small>{edu.details}</small>
-    </li>
-  ))
+  return person.education
+    .filter((edu) => edu.title || edu.institution || edu.year || edu.details)
+    .map((edu) => (
+      <li key={`${person.id}-${edu.title}`}>
+        <strong>{edu.title}</strong> — {edu.institution} <span className="highlight">({edu.year})</span>
+        <br />
+        <small>{edu.details}</small>
+      </li>
+    ))
 }
 
 function renderList(items: string[]) {
@@ -48,6 +58,7 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
   const [imageLoaded, setImageLoaded] = useState(false)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const images = getPersonImages(person)
+  const hasEducation = person.education.some((edu) => edu.title || edu.institution || edu.year || edu.details)
 
   // Handle ESC key to close fullscreen
   useEffect(() => {
@@ -64,11 +75,14 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
   return (
     <>
       <section className="section">
-        <h2>{person.name}</h2>
-        <p className="highlight">{person.role}</p>
+        <div className="case-file-header">
+          <h2>{person.name}</h2>
+          {!person.role && <span className="stamp stamp--classified">Geheim</span>}
+        </div>
+        <p className="highlight">{person.role || <RedactedBar chars={14} />}</p>
         {person.profileImage && (
           <div className={`profile-image ${imageLoaded ? 'loaded' : 'loading'}`}>
-            {!imageLoaded && <div className="loading-text">Profilbild {person.name}</div>}
+            {!imageLoaded && <div className="loading-text">Akte wird geladen …</div>}
             <img
               src={person.profileImage}
               alt={`Profilbild ${person.name}`}
@@ -77,7 +91,13 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
             />
           </div>
         )}
-        <p>{person.summary}</p>
+        {person.summary ? (
+          <p>{person.summary}</p>
+        ) : (
+          <p className="classified-note">
+            <span className="stamp stamp--classified">Akte unvollständig</span> wird nachgereicht, Genosse.
+          </p>
+        )}
         {person.placeholders.length > 0 && (
           <div className="stat-grid">{person.placeholders.map(renderPlaceholder)}</div>
         )}
@@ -85,7 +105,7 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
 
       <section className="section">
         <h2>Bildung</h2>
-        <ul className="list">{renderEducation(person)}</ul>
+        {hasEducation ? <ul className="list">{renderEducation(person)}</ul> : <p>Keine Einträge.</p>}
       </section>
 
       <section className="section">
