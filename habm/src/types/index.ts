@@ -25,3 +25,5 @@ export type Animal = {
   picture: string
   reason: string
 }
+
+export type View = 'persons' | 'packliste' | 'verhoer'

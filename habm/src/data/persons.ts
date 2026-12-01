@@ -155,15 +155,7 @@ export const persons: Person[] = [
     role: '',
     profileImage: '/Tops.jpg',
     summary: '',
-    education: [
-      {
-        title: '',
-        institution: '',
-        year: '',
-        details:
-          '',
-      },
-    ],
+    education: [],
     skills: [],
     highlights: [],
     placeholders: [],

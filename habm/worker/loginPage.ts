@@ -5,7 +5,7 @@ export function renderLoginPage(error?: string): string {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Zugriff erforderlich</title>
+<title>Zugriff erforderlich — Komitee-Archiv</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -15,54 +15,73 @@ export function renderLoginPage(error?: string): string {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: system-ui, sans-serif;
-    color: #f5f0e8;
-    background: radial-gradient(circle at top left, rgba(199, 44, 65, 0.85), transparent 55%),
-      linear-gradient(160deg, #1c1614 0%, #2c1f1c 45%, #1a1411 100%);
+    padding: 20px;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #2a2420;
+    background: radial-gradient(circle at top left, rgba(198, 38, 46, 0.28), transparent 55%),
+      linear-gradient(160deg, #1a1513 0%, #221a17 45%, #141110 100%);
   }
   .modal {
-    background: #2d1e1b;
-    border: 2px solid #c72c41;
-    border-radius: 8px;
+    background: #e9e0c9;
+    border-top: 6px solid #c6262e;
     padding: 40px;
-    max-width: 400px;
-    width: 90%;
+    max-width: 380px;
+    width: 100%;
     text-align: center;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
   }
-  h1 { margin: 0 0 16px; color: #e04a3f; font-size: 1.5rem; }
-  p { margin: 0 0 20px; color: rgba(245, 240, 232, 0.8); }
+  h1 {
+    margin: 0 0 4px;
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    color: #2a2420;
+  }
+  .eyebrow {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a6a24;
+  }
+  p { margin: 0 0 20px; color: #5a4f45; }
   input {
     width: 100%;
     padding: 12px;
     margin-bottom: 16px;
-    border: 1px solid #c72c41;
-    background: rgba(255, 255, 255, 0.05);
-    color: #f5f0e8;
-    border-radius: 4px;
+    border: 1px solid rgba(42, 36, 32, 0.4);
+    background: rgba(255, 255, 255, 0.5);
+    color: #2a2420;
     font-size: 1rem;
+    font-family: inherit;
   }
-  input:focus { outline: none; border-color: #e04a3f; background: rgba(255, 255, 255, 0.1); }
+  input:focus { outline: 2px solid #c99a3c; outline-offset: 1px; }
   button {
     width: 100%;
     padding: 12px;
-    background: #c72c41;
-    color: #f5f0e8;
+    background: #c6262e;
+    color: #e9e0c9;
     border: none;
-    border-radius: 4px;
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     font-size: 1rem;
-    font-weight: 600;
     cursor: pointer;
   }
-  button:hover { background: #e04a3f; }
-  .error { color: #ffdd00; margin-top: 12px; font-size: 0.9rem; min-height: 20px; }
+  button:hover { background: #e3432f; }
+  .error { color: #c6262e; margin-top: 12px; font-size: 0.9rem; min-height: 20px; font-weight: 700; }
 </style>
 </head>
 <body>
   <form class="modal" method="post" action="/login">
+    <span class="eyebrow">Streng geheim</span>
     <h1>Zugriff erforderlich</h1>
     <p>Bitte geben Sie das Passwort ein:</p>
-    <label for="password" class="sr-only" style="position:absolute;left:-9999px;">Passwort</label>
+    <label for="password" style="position:absolute;left:-9999px;">Passwort</label>
     <input id="password" name="password" type="password" placeholder="Passwort" autofocus required />
     <button type="submit">Bestätigen</button>
     <div class="error">${error ?? ''}</div>

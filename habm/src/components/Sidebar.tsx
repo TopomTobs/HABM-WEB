@@ -1,4 +1,4 @@
-import type { Person } from '../types'
+import type { Person, View } from '../types'
 import { classNames } from '../utils/classNames'
 
 interface SidebarProps {
@@ -6,7 +6,8 @@ interface SidebarProps {
   selectedPersonId: string
   onSelectPerson: (personId: string) => void
   onSelectPackliste: () => void
-  currentView: 'persons' | 'packliste'
+  onSelectInterrogation: () => void
+  currentView: View
   sidebarOpen: boolean
 }
 
@@ -15,13 +16,14 @@ export const Sidebar = ({
   selectedPersonId,
   onSelectPerson,
   onSelectPackliste,
+  onSelectInterrogation,
   currentView,
   sidebarOpen,
 }: SidebarProps) => {
   return (
     <nav id="sidebar" className={classNames('sidebar', sidebarOpen && 'open')} aria-label="Navigation">
       <div className="nav-header">
-        <h2>Personen</h2>
+        <h2>Akten</h2>
       </div>
       <ul id="personList" className="person-list">
         {persons.map((person) => (
@@ -39,7 +41,7 @@ export const Sidebar = ({
 
       <div className="extras-section">
         <div className="section-header">
-          <h2>Extras</h2>
+          <h2>Weiteres</h2>
         </div>
         <ul className="extras-list">
           <li>
@@ -49,6 +51,15 @@ export const Sidebar = ({
               onClick={onSelectPackliste}
             >
               Packliste
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={classNames('extras-item', currentView === 'verhoer' && 'active')}
+              onClick={onSelectInterrogation}
+            >
+              Verhörzimmer
             </button>
           </li>
         </ul>
