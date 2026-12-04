@@ -26,4 +26,4 @@ export type Animal = {
   reason: string
 }
 
-export type View = 'persons' | 'packliste' | 'verhoer'
+export type View = 'persons' | 'packliste' | 'verhoer' | 'zitate'
