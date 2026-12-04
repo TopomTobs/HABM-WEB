@@ -37,6 +37,15 @@ function renderList(items: string[]) {
   return items.map((item) => <li key={item}>{item}</li>)
 }
 
+function renderCitations(person: Person) {
+  return person.citations.map(([text, attribution], index) => (
+    <li className="citation" key={`${person.id}-citation-${index}`}>
+      <blockquote className="citation-text">„{text}“</blockquote>
+      <cite className="citation-attribution">{attribution}</cite>
+    </li>
+  ))
+}
+
 function renderPlaceholder(entry: string) {
   if (isImagePath(entry)) {
     return (
@@ -121,7 +130,7 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
       <section className="section">
         <h2>Zitate</h2>
         {person.citations.length > 0 ? (
-          <ul className="list">{renderList(person.citations)}</ul>
+          <ul className="list citation-list">{renderCitations(person)}</ul>
         ) : (
           <p className="classified-note">
             <span className="stamp stamp--classified">Akte unvollständig</span> Zitate werden nachgereicht, Genosse.

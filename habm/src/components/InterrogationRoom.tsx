@@ -6,14 +6,17 @@ interface InterrogationRoomProps {
   persons: Person[]
 }
 
-type Fact = { personId: string; text: string }
+type Fact = { personId: string; text: string; kind: 'highlight' | 'citation' }
 type Round = { fact: Fact; options: Person[] }
 
 const OPTION_COUNT = 4
 const BEST_STREAK_KEY = 'verhoer-best-streak'
 
 function buildFactPool(persons: Person[]): Fact[] {
-  return persons.flatMap((person) => person.highlights.map((text) => ({ personId: person.id, text })))
+  return persons.flatMap((person) => [
+    ...person.highlights.map((text): Fact => ({ personId: person.id, text, kind: 'highlight' })),
+    ...person.citations.map(([text]): Fact => ({ personId: person.id, text, kind: 'citation' })),
+  ])
 }
 
 function pickQuestion(pool: Fact[], persons: Person[], avoidText?: string): Round {
@@ -97,7 +100,9 @@ export function InterrogationRoom({ persons }: InterrogationRoomProps) {
         </span>
       </div>
 
-      <p className="interrogation-prompt">„{round.fact.text}“ — wessen Akte ist das, Genosse?</p>
+      <p className="interrogation-prompt">
+        „{round.fact.text}“ — {round.fact.kind === 'citation' ? 'wer hat das gesagt, Genosse?' : 'wessen Akte ist das, Genosse?'}
+      </p>
 
       <div className="interrogation-options">
         {round.options.map((person) => {

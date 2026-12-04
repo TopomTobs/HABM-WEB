@@ -49,7 +49,10 @@ export const persons: Person[] = [
       'Tutor für Schulwettbewerbe und Hackathons',
     ],
     placeholders: ['Projektdokumentation (Platzhalter)'],
-    citations: [],
+    citations: [
+      ['Beim programmiern host so vü Ahnung wie a Kuh beim eislaufen', '- Habelsreitner zu Klaus, 18.11.2024 18:56'],
+      ['„Fong ma glei an?“ – „Na wast wir gengan zerst auf a Bier“', '- Nicolas und Habelsreitner, 18.11.2024 12:00'],
+    ],
     folder: '/HABM',
   },
   {

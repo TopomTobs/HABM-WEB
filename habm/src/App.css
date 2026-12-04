@@ -356,6 +356,26 @@ a:hover {
     color: var(--soviet-red);
 }
 
+.citation-list li.citation {
+    list-style: none;
+}
+
+.citation-text {
+    margin: 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--soviet-red);
+    font-style: italic;
+}
+
+.citation-attribution {
+    display: block;
+    margin-top: 4px;
+    padding-left: 14px;
+    font-style: normal;
+    font-size: var(--step-sm);
+    color: var(--typewriter-muted);
+}
+
 /* ============================================================
    stamp — the one recurring "real object" motif
    ============================================================ */
