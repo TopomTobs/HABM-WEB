@@ -150,6 +150,25 @@ export const persons: Person[] = [
     folder: '/Ayshee',
   },
   {
+    id: 'Erlang',
+    name: 'Erlang',
+    role: 'Platzhalter',
+    profileImage: '',
+    summary: 'Platzhalter-Biografie – wird noch ergänzt.',
+    education: [
+      {
+        title: '',
+        institution: '',
+        year: '',
+        details: '',
+      },
+    ],
+    skills: [],
+    highlights: [],
+    placeholders: [],
+    folder: '/Erlang',
+  },
+  {
     id: 'Tops',
     name: 'Tops',
     role: '',
