@@ -118,6 +118,17 @@ export const PersonComponent = ({ person }: PersonComponentProps) => {
         {person.highlights.length > 0 ? <ul className="list">{renderList(person.highlights)}</ul> : <p>Keine Einträge.</p>}
       </section>
 
+      <section className="section">
+        <h2>Zitate</h2>
+        {person.citations.length > 0 ? (
+          <ul className="list">{renderList(person.citations)}</ul>
+        ) : (
+          <p className="classified-note">
+            <span className="stamp stamp--classified">Akte unvollständig</span> Zitate werden nachgereicht, Genosse.
+          </p>
+        )}
+      </section>
+
       {images.length > 0 && (
         <section className="section">
           <h2>Bilder Galerie</h2>

@@ -7,7 +7,6 @@ interface SidebarProps {
   onSelectPerson: (personId: string) => void
   onSelectPackliste: () => void
   onSelectInterrogation: () => void
-  onSelectZitate: () => void
   currentView: View
   sidebarOpen: boolean
 }
@@ -18,7 +17,6 @@ export const Sidebar = ({
   onSelectPerson,
   onSelectPackliste,
   onSelectInterrogation,
-  onSelectZitate,
   currentView,
   sidebarOpen,
 }: SidebarProps) => {
@@ -62,15 +60,6 @@ export const Sidebar = ({
               onClick={onSelectInterrogation}
             >
               Verhörzimmer
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              className={classNames('extras-item', currentView === 'zitate' && 'active')}
-              onClick={onSelectZitate}
-            >
-              Zitate
             </button>
           </li>
         </ul>

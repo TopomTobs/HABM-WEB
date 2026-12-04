@@ -6,7 +6,6 @@ import { Sidebar } from './components/Sidebar'
 import { PersonComponent } from './components/Person'
 import { PacklisteComponent } from './components/PacklisteComponent'
 import { InterrogationRoom } from './components/InterrogationRoom'
-import { CitationsComponent } from './components/CitationsComponent'
 import { FiveYearPlan } from './components/FiveYearPlan'
 import type { View } from './types'
 
@@ -51,11 +50,6 @@ function App() {
     setSidebarOpen(false)
   }
 
-  const selectZitate = () => {
-    setCurrentView('zitate')
-    setSidebarOpen(false)
-  }
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [currentView, selectedPersonId])
@@ -84,7 +78,6 @@ function App() {
         onSelectPerson={selectPerson}
         onSelectPackliste={selectPackliste}
         onSelectInterrogation={selectInterrogation}
-        onSelectZitate={selectZitate}
         currentView={currentView}
         sidebarOpen={sidebarOpen}
       />
@@ -95,7 +88,6 @@ function App() {
         {currentView === 'persons' && <PersonComponent key={selectedPerson.id} person={selectedPerson} />}
         {currentView === 'packliste' && <PacklisteComponent animals={packliste} />}
         {currentView === 'verhoer' && <InterrogationRoom persons={persons} />}
-        {currentView === 'zitate' && <CitationsComponent />}
       </main>
 
       <FiveYearPlan />

@@ -49,6 +49,7 @@ export const persons: Person[] = [
       'Tutor für Schulwettbewerbe und Hackathons',
     ],
     placeholders: ['Projektdokumentation (Platzhalter)'],
+    citations: [],
     folder: '/HABM',
   },
   {
@@ -85,6 +86,7 @@ export const persons: Person[] = [
       'Obwohl er schon seit 2002 an der HTL Wels unterrichtet, ist er immer noch der jüngste Lehrer an der Schule.',
     ],
     placeholders: ['Protokoll hier Hochladen', 'Bild 2 (Platzhalter)'],
+    citations: [],
     folder: '/ShenZ',
   },
   {
@@ -115,6 +117,7 @@ export const persons: Person[] = [
       'Stolzer Vertreter kroatischer Traditionen',
     ],
     placeholders: [],
+    citations: [],
     folder: '/LOLO',
   },
   {
@@ -147,6 +150,7 @@ export const persons: Person[] = [
       'Verteidigerin von Laurenz in sozialen Situationen, insbesondere wenn es um seine Schlafgewohnheiten geht.',
     ],
     placeholders: ['Sichtungen von Ayshee hier hochladen '],
+    citations: [],
     folder: '/Ayshee',
   },
   {
@@ -166,6 +170,7 @@ export const persons: Person[] = [
     skills: [],
     highlights: [],
     placeholders: [],
+    citations: [],
     folder: '/Erlang',
   },
   {
@@ -178,6 +183,7 @@ export const persons: Person[] = [
     skills: [],
     highlights: [],
     placeholders: [],
+    citations: [],
     folder: '/Tops',
   },
 ]

@@ -15,6 +15,7 @@ export type Person = {
   skills: string[]
   highlights: string[]
   placeholders: string[]
+  citations: string[]
   /** Public folder holding this person's gallery images, e.g. '/LOLO'. See getPersonImages. */
   folder: string
 }
@@ -26,4 +27,4 @@ export type Animal = {
   reason: string
 }
 
-export type View = 'persons' | 'packliste' | 'verhoer' | 'zitate'
+export type View = 'persons' | 'packliste' | 'verhoer'
