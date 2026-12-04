@@ -52,6 +52,13 @@ export const persons: Person[] = [
     citations: [
       ['Beim programmiern host so vü Ahnung wie a Kuh beim eislaufen', '- Habelsreitner zu Klaus, 18.11.2024 18:56'],
       ['„Fong ma glei an?“ – „Na wast wir gengan zerst auf a Bier“', '- Nicolas und Habelsreitner, 18.11.2024 12:00'],
+      ["Wonn ma bei ana Frau, sogn ma moi, tiaf eini siagt, donn würd i ihr eher a Beförderung gebn."," - Habelsreitner, 16.12.2024"],
+      ["Wenn man mit einem teil der diversen redet, konn ma de eh nimma heilen." ,"- Habelsreitner, 16.12.2024"],
+      ["I bin jo ned gegen de ehe, OBA denkts do gscheid drüba noch, de konn eich bei da Scheidung gscheid durchnema" ,"- Habelsreitner, 13.01.2025"],
+      ["Ois mit mehr ois drei vorn san omas"," - Habelsreitner, 13.01.2025"],
+      ["Woast donn mit erm Duschn a?", " - Habelsreitner zu Laurenz. 13.01.2025"],
+      ["Is da Laurenz mit seim Gym Chrush unterwegs oda wieso isa ned do?", "- Habelsreitner, 27.01.2025"]
+
     ],
     folder: '/HABM',
   },
@@ -120,7 +127,11 @@ export const persons: Person[] = [
       'Stolzer Vertreter kroatischer Traditionen',
     ],
     placeholders: [],
-    citations: [],
+    citations: [["Woins Sozialistische Weihnachtskekse?","- Laurenz zu Habelsreitner, 18.11.2024 unknown"],["Kriagn ihre Kinder Geschenke zu Weihnachten","- Laurenz zu Habelsreitner, 18.11.2024 13:16"],
+    ["Wonns gscheid pumpn gengan kinnan sie si am nechstn Maturaball a fesche milf klärn"," - Laurenz zu Habelsreitner, 13.01.2025"],
+    ["Wonn sie mehr stundn neman kinnans in a boa joa Sugar Daddy werdn"," - Laurenz, 13.01.2025"],
+
+    ],
     folder: '/LOLO',
   },
   {
